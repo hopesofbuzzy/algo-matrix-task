@@ -54,6 +54,26 @@ final class ImageMatrices {
         return new Color(red, green, blue).getRGB();
     }
 
+    /**
+     * Переводит массив RGB в число ARGB.
+     * @param rgbArray
+     * @return
+     */
+    static int toArgb(int[] rgbArray) {
+        if (rgbArray.length != 3) {
+            throw new IllegalArgumentException("rgbArray должен содержать 3 элемента.");
+        }
+        return (rgbArray[0] << 16) | (rgbArray[1] << 8) | rgbArray[2];
+    }
+
+    static int[] toRgb(int argb) {
+        return new int[] {
+                (argb >>> 16) & 0XFF,
+                (argb >>> 8) & 0XFF,
+                argb & 0XFF
+        };
+    }
+
     private static int interpolate(int topLeft, int topRight, int bottomLeft, int bottomRight, double x, double y) {
         double top = topLeft * (1 - x) + topRight * x;
         double bottom = bottomLeft * (1 - x) + bottomRight * x;
