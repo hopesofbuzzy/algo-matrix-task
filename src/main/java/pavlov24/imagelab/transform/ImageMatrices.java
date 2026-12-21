@@ -5,13 +5,13 @@ import pavlov24.imagelab.model.ImageData;
 import java.awt.Color;
 
 /** Вспомогательные операции над изображениями и матрицами, общие для преобразований. */
-final class ImageMatrices {
+public final class ImageMatrices {
     private ImageMatrices() {}
 
     static ImageData newRgbImage(int width, int height) { return ImageData.createRgb(width, height); }
 
     /** Ограничивает цветовой канал допустимым диапазоном 0…255. */
-    static int clamp(int value) { return Math.max(0, Math.min(255, value)); }
+    public static int clamp(int value) { return Math.max(0, Math.min(255, value)); }
 
     static int clampIndex(int index, int size) { return Math.max(0, Math.min(size - 1, index)); }
 
