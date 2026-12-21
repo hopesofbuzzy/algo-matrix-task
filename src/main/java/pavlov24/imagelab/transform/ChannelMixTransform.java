@@ -19,7 +19,7 @@ public final class ChannelMixTransform extends AbstractImageTransform {
 
     /** Применяет формулы R'=rR, G'=gG, B'=bB к каждому пикселю изображения. */
     @Override public ImageData apply(ImageData source, Map<String, Double> parameters) {
-        // TODO: обработайте каждый пиксель. Значения r, g и b заданы в процентах (0–100).
+        // DONE: обработайте каждый пиксель. Значения r, g и b заданы в процентах (0–100).
         ImageData copy = ImageData.createRgb(source.width(), source.height());
         for (int y = 0; y < source.height(); y++) {
             for (int x = 0; x < source.width(); x++) {

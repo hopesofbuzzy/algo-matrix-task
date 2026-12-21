@@ -17,7 +17,7 @@ public final class RotationTransform extends AbstractImageTransform {
     }
 
     @Override public ImageData apply(ImageData source, Map<String, Double> parameters) {
-        // TODO: прочитайте угол из parameters, для каждого выходного пикселя вычислите
+        // DONE: прочитайте угол из parameters, для каждого выходного пикселя вычислите
         // исходные координаты обратной матрицей поворота и возьмите цвет с интерполяцией.
 
         // По формуле A^(-1) * X' = X
